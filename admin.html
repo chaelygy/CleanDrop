@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanDrop — Admin Laundry Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Admin Layout */
+        .admin-header {
+            background: var(--bg-card);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .admin-logo i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-logo span span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-badge {
+            background: rgba(79, 172, 254, 0.15);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .admin-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Stats Row */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .stat-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: rgba(79, 172, 254, 0.1); color: var(--primary); }
+        .stat-icon.green { background: rgba(67, 233, 123, 0.1); color: var(--secondary); }
+        .stat-icon.yellow { background: rgba(246, 211, 101, 0.1); color: var(--accent-yellow); }
+        .stat-icon.purple { background: rgba(161, 140, 209, 0.1); color: var(--accent-purple); }
+
+        /* Controls Card */
+        .admin-controls-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-admin-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 4px 16px;
+            width: 320px;
+            max-width: 100%;
+        }
+
+        .search-admin-wrapper i {
+            color: var(--text-muted);
+            margin-right: 10px;
+        }
+
+        .search-admin-wrapper input {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 10px 0;
+            outline: none;
+            width: 100%;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Order Table */
+        .table-responsive {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        .admin-table th {
+            background: var(--bg-surface);
+            padding: 16px 20px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .ticket-cell {
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .svc-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-select {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .status-select:focus {
+            border-color: var(--primary);
+        }
+
+        .pay-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pay-toggle-btn.paid { border-color: rgba(67, 233, 123, 0.3); color: var(--secondary); background: rgba(67, 233, 123, 0.05); }
+        .pay-toggle-btn.unpaid { border-color: rgba(239, 83, 80, 0.3); color: #ef5350; background: rgba(239, 83, 80, 0.05); }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .action-btn.delete:hover {
+            background: #ef5350;
+            border-color: #ef5350;
+            color: #fff;
+        }
+
+        /* Map Modal Override styling */
+        .admin-map-modal {
+            width: 600px;
+            max-width: 100%;
+        }
+
+        .admin-map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+            border: 1.5px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="admin-header">
+        <a href="index.html" class="admin-logo">
+            <i class="fas fa-water"></i>
+            <span>Clean<span>Drop</span></span>
+        </a>
+        <div class="admin-user">
+            <span class="admin-badge">Admin Laundry</span>
+            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> Keluar
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="admin-container">
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Pesanan</p>
+                    <h3 id="statTotalOrders">0</h3>
+                </div>
+                <div class="stat-icon blue">
+                    <i class="fas fa-receipt"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Pendapatan</p>
+                    <h3 id="statRevenue">Rp 0</h3>
+                </div>
+                <div class="stat-icon green">
+                    <i class="fas fa-sack-dollar"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Sedang Dicuci</p>
+                    <h3 id="statWashing">0</h3>
+                </div>
+                <div class="stat-icon yellow">
+                    <i class="fas fa-spinner"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Siap Antar / Selesai</p>
+                    <h3 id="statCompleted">0</h3>
+                </div>
+                <div class="stat-icon purple">
+                    <i class="fas fa-box-open"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Box -->
+        <section class="admin-controls-card">
+            <div class="controls-row">
+                <div class="search-admin-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="adminQuery" placeholder="Cari nama atau nomor tiket..." oninput="renderAdminTable()">
+                </div>
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" onclick="setFilter('all')">Semua</button>
+                    <button class="filter-tab" onclick="setFilter('new')">Baru</button>
+                    <button class="filter-tab" onclick="setFilter('pickup')">Status Jemput</button>
+                    <button class="filter-tab" onclick="setFilter('washing')">Proses Cuci</button>
+                    <button class="filter-tab" onclick="setFilter('done')">Siap Antar</button>
+                    <button class="filter-tab" onclick="setFilter('delivery')">Pengiriman</button>
+                    <button class="filter-tab" onclick="setFilter('completed')">Diterima</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Table -->
+        <section class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>No TICKET</th>
+                        <th>Pelanggan</th>
+                        <th>Telepon & Alamat</th>
+                        <th>Layanan</th>
+                        <th>Jadwal Jemput</th>
+                        <th>Total Harga</th>
+                        <th>Pembayaran</th>
+                        <th>Progres Siklus</th>
+                        <th>Interaksi</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                    <!-- Dynamic Rows -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Location map modal -->
+    <div class="modal-overlay" id="adminMapModal">
+        <div class="modal-content admin-map-modal">
+            <button class="modal-close" onclick="closeMapModal()"><i class="fas fa-xmark"></i></button>
+            <div class="payment-box">
+                <div class="payment-box-header">
+                    <i class="fas fa-map-location-dot" style="color: var(--primary);"></i>
+                    <h3>Lokasi Penjemputan Pelanggan</h3>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-secondary);" id="clientAddressText"></p>
+                <div class="admin-map-container" id="adminMapElement"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Check administrator authority session
+        if (!localStorage.getItem('cleandrop_admin_session')) {
+            window.location.href = 'login.html';
+        }
+
+        // Global state
+        let currentFilter = 'all';
+        let mapInstance = null;
+        let mapMarker = null;
+
+        const serviceNames = {
+            reguler: 'Cuci Reguler',
+            express: 'Cuci Express',
+            dryclean: 'Dry Cleaning',
+            setrika: 'Setrika Saja',
+            bedcover: 'Cuci Bed Cover',
+            sepatu: 'Cuci Sepatu'
+        };
+
+        // Fetch & save local storage
+        function getOrders() {
+            return JSON.parse(localStorage.getItem('cleandrop_orders') || '[]');
+        }
+
+        function saveOrders(list) {
+            localStorage.setItem('cleandrop_orders', JSON.stringify(list));
+            updateStats(list);
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cleandrop_admin_session');
+            window.location.href = 'login.html';
+        }
+
+        // Update Stats values
+        function updateStats(list) {
+            document.getElementById('statTotalOrders').textContent = list.length;
+
+            const totalRevenue = list
+                .filter(o => o.paymentStatus === 'paid')
+                .reduce((acc, curr) => acc + parseInt(curr.total || 0), 0);
+            document.getElementById('statRevenue').textContent = `Rp ${totalRevenue.toLocaleString('id-ID')}`;
+
+            const washingCount = list.filter(o => o.status === 'washing').length;
+            document.getElementById('statWashing').textContent = washingCount;
+
+            const completedCount = list.filter(o => ['done', 'delivery', 'completed'].includes(o.status)).length;
+            document.getElementById('statCompleted').textContent = completedCount;
+        }
+
+        // Filter tab triggers
+        function setFilter(status) {
+            currentFilter = status;
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => {
+                if (tab.getAttribute('onclick').includes(status)) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            renderAdminTable();
+        }
+
+        // Render Table Body
+        function renderAdminTable() {
+            const list = getOrders();
+            const query = document.getElementById('adminQuery').value.toLowerCase().trim();
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            // Filter logic
+            const filtered = list.filter(order => {
+                const matchesFilter = currentFilter === 'all' || order.status === currentFilter;
+                const matchesQuery = order.ticketNumber.toLowerCase().includes(query) || 
+                                     order.name.toLowerCase().includes(query) || 
+                                     order.phone.includes(query);
+                return matchesFilter && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i class="fas fa-box-open" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+                            Tidak ada pesanan ditemukan.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Render details
+            filtered.forEach(order => {
+                const tr = document.createElement('tr');
+                const svcName = serviceNames[order.service] || 'Layanan';
+
+                // Status cycle controls mapping
+                const statusesKey = ['new', 'pickup', 'washing', 'done', 'delivery', 'completed'];
+                const statusOptions = `
+                    <select class="status-select" onchange="updateOrderStatus('${order.ticketNumber}', this.value)">
+                        <option value="new" ${order.status === 'new' ? 'selected' : ''}>Pesanan Baru</option>
+                        <option value="pickup" ${order.status === 'pickup' ? 'selected' : ''}>Dijemput Kurir</option>
+                        <option value="washing" ${order.status === 'washing' ? 'selected' : ''}>Sedang Dicuci</option>
+                        <option value="done" ${order.status === 'done' ? 'selected' : ''}>Selesai & Siap</option>
+                        <option value="delivery" ${order.status === 'delivery' ? 'selected' : ''}>Pengiriman</option>
+                        <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>Diterima Pelanggan</option>
+                    </select>
+                `;
+
+                const payText = order.paymentStatus === 'paid' ? 'Paid' : 'Unpaid';
+                const payClass = order.paymentStatus === 'paid' ? 'paid' : 'unpaid';
+
+                tr.innerHTML = `
+                    <td class="ticket-cell">${order.ticketNumber}</td>
+                    <td>
+                        <strong style="display:block;">${order.name}</strong>
+                        <span style="font-size: 0.78rem; color: var(--text-muted);">Metode: ${order.payment}</span>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.8rem; line-height: 1.4;">
+                            <div><i class="fas fa-phone" style="font-size: 0.72rem; color: var(--primary);"></i> ${order.phone}</div>
+                            <div style="color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><i class="fas fa-location-dot" style="font-size: 0.72rem;"></i> ${order.address}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="svc-badge">${svcName}</span>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top:2px;">${order.weight} kg/pcs</div>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.8rem; font-weight:600;">${order.date}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${order.time}</div>
+                    </td>
+                    <td><strong>Rp ${parseInt(order.total || 0).toLocaleString('id-ID')}</strong></td>
+                    <td>
+                        <button class="pay-toggle-btn ${payClass}" onclick="togglePaymentStatus('${order.ticketNumber}')">
+                            <i class="fas ${order.paymentStatus === 'paid' ? 'fa-check' : 'fa-xmark'}"></i> ${payText}
+                        </button>
+                    </td>
+                    <td>${statusOptions}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn" title="Lihat Peta Antar Jemput" onclick="viewClientMap('${order.ticketNumber}', ${order.lat}, ${order.lng})">
+                                <i class="fas fa-map-location-dot"></i>
+                            </button>
+                            <button class="action-btn delete" title="Instan Hapus Order" onclick="deleteOrder('${order.ticketNumber}')">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Live Action Updaters
+        function updateOrderStatus(ticketNum, newStatus) {
+            const list = getOrders();
+            const order = list.find(o => o.ticketNumber === ticketNum);
+            if (!order) return;
+
+            order.status = newStatus;
+            
+            // Adjust timeline items to match completed flows
+            const orderStatusesList = ['new', 'pickup', 'washing', 'done', 'delivery', 'completed'];
+            const targetIdx = orderStatusesList.indexOf(newStatus);
+            const nowString = new Date().toLocaleString('id-ID');
+
+            order.timeline.forEach((item, index) => {
+                if (index < targetIdx) {
+                    item.completed = true;
+                    item.active = false;
+                    item.pending = false;
+                    if (item.time.includes('Menunggu') || item.time.includes('Estimasi')) {
+                        item.time = nowString;
+                    }
+                } else if (index === targetIdx) {
+                    item.completed = false;
+                    item.active = true;
+                    item.pending = false;
+                    item.time = nowString;
+                } else {
+                    item.completed = false;
+                    item.active = false;
+                    item.pending = true;
+                    item.time = 'Menunggu...';
+                }
+            });
+
+            saveOrders(list);
+            renderAdminTable();
+            showToastAdmin(`Status ${ticketNum} berhasil diperbarui ke ${newStatus}`, 'success');
+        }
+
+        function togglePaymentStatus(ticketNum) {
+            const list = getOrders();
+            const order = list.find(o => o.ticketNumber === ticketNum);
+            if (!order) return;
+
+            order.paymentStatus = order.paymentStatus === 'paid' ? 'unpaid' : 'paid';
+            saveOrders(list);
+            renderAdminTable();
+            showToastAdmin(`Status Pembayaran ${ticketNum} berhasil diperbarui!`, 'success');
+        }
+
+        function deleteOrder(ticketNum) {
+            if (!confirm(`Apakah Anda yakin ingin menghapus pesanan ${ticketNum}?`)) {
+                return;
+            }
+            const list = getOrders();
+            const filtered = list.filter(o => o.ticketNumber !== ticketNum);
+            saveOrders(filtered);
+            renderAdminTable();
+            showToastAdmin(`Pesanan ${ticketNum} telah berhasil dihapus`, 'success');
+        }
+
+        // Leaflet View location
+        function viewClientMap(ticketNum, lat, lng) {
+            const list = getOrders();
+            const order = list.find(o => o.ticketNumber === ticketNum);
+            if (!order) return;
+
+            document.getElementById('clientAddressText').innerHTML = `
+                📌 <strong>Pelanggan:</strong> ${order.name} | <strong>Alamat:</strong> ${order.address}
+            `;
+
+            document.getElementById('adminMapModal').classList.add('active');
+
+            // Default coordinates if user location was not selected
+            const mapLat = parseFloat(lat) || -6.2088;
+            const mapLng = parseFloat(lng) || 106.8456;
+
+            setTimeout(() => {
+                if (!mapInstance) {
+                    mapInstance = L.map('adminMapElement').setView([mapLat, mapLng], 14);
+                    // Dark theme map tiles
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                        attribution: '&copy; OpenStreetMap &copy; CartoDB'
+                    }).addTo(mapInstance);
+                } else {
+                    mapInstance.setView([mapLat, mapLng], 14);
+                }
+
+                if (mapMarker) {
+                    mapInstance.removeLayer(mapMarker);
+                }
+
+                mapMarker = L.marker([mapLat, mapLng]).addTo(mapInstance)
+                    .bindPopup(`🚀 Lokasi Jemput: ${order.name}`)
+                    .openPopup();
+
+                // Recalculate leaflet sizes
+                mapInstance.invalidateSize();
+            }, 300);
+        }
+
+        function closeMapModal() {
+            document.getElementById('adminMapModal').classList.remove('active');
+        }
+
+        // Toast notices for Admin
+        function showToastAdmin(message, type = 'success') {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i>
+                <p>${message}</p>
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideInRight 0.3s ease reverse forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Page load initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = getOrders();
+            updateStats(list);
+            renderAdminTable();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CleanDrop Laundry - Layanan laundry profesional dengan antar jemput. Pesan sekarang dan nikmati pakaian bersih tanpa ribet!">
+    <title>CleanDrop Laundry — Layanan Laundry Premium Antar Jemput</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-water"></i>
+                <span>Clean<span class="logo-accent">Drop</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Beranda</a>
+                <a href="#services" class="nav-link">Layanan</a>
+                <a href="#pricing" class="nav-link">Harga</a>
+                <a href="#location" class="nav-link">Lokasi</a>
+                <a href="#order" class="nav-link">Pesan</a>
+                <a href="#tracking" class="nav-link">Lacak</a>
+                <a href="login.html" class="nav-login-btn"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Laundry #1 di Kota Anda</span>
+                </div>
+                <h1>Pakaian Bersih &<br><span class="gradient-text">Wangi Sepanjang Hari</span></h1>
+                <p class="hero-desc">Layanan laundry profesional dengan antar jemput gratis. Pesan sekarang, pakaian bersih besok sampai di rumah Anda!</p>
+                <div class="hero-actions">
+                    <a href="#order" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag"></i>
+                        Pesan Sekarang
+                    </a>
+                    <a href="#services" class="btn btn-outline btn-lg">
+                        <i class="fas fa-arrow-down"></i>
+                        Lihat Layanan
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="5000">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Pelanggan Puas</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="15">0</span><span class="stat-suffix">K+</span>
+                        <span class="stat-label">Order Selesai</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="4.9">0</span>
+                        <span class="stat-label">Rating Google</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="washing-animation">
+                        <div class="washer">
+                            <div class="washer-door">
+                                <div class="washer-window">
+                                    <div class="clothes-spin">
+                                        <div class="cloth cloth-1"></div>
+                                        <div class="cloth cloth-2"></div>
+                                        <div class="cloth cloth-3"></div>
+                                    </div>
+                                    <div class="bubbles">
+                                        <div class="bubble"></div>
+                                        <div class="bubble"></div>
+                                        <div class="bubble"></div>
+                                        <div class="bubble"></div>
+                                        <div class="bubble"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="float-badge badge-1">
+                            <i class="fas fa-truck-fast"></i>
+                            <span>Antar Jemput</span>
+                        </div>
+                        <div class="float-badge badge-2">
+                            <i class="fas fa-clock"></i>
+                            <span>Express 6 Jam</span>
+                        </div>
+                        <div class="float-badge badge-3">
+                            <i class="fas fa-shield-check"></i>
+                            <span>Garansi Bersih</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Layanan Kami</span>
+                <h2>Solusi Lengkap untuk<br><span class="gradient-text">Semua Kebutuhan Laundry</span></h2>
+                <p>Dari cuci reguler hingga dry cleaning premium, kami siap melayani Anda</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon" style="--accent: #4facfe">
+                        <i class="fas fa-shirt"></i>
+                    </div>
+                    <h3>Cuci Reguler</h3>
+                    <p>Cuci bersih dengan deterjen premium dan pewangi tahan lama</p>
+                    <div class="service-price">Rp 7.000<span>/kg</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 2-3 hari</div>
+                </div>
+                <div class="service-card featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="featured-badge">Populer</div>
+                    <div class="service-icon" style="--accent: #43e97b">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Cuci Express</h3>
+                    <p>Layanan kilat untuk kebutuhan mendesak, selesai dalam hitungan jam</p>
+                    <div class="service-price">Rp 12.000<span>/kg</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 6 jam</div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon" style="--accent: #fa709a">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Dry Cleaning</h3>
+                    <p>Perawatan khusus untuk pakaian premium dan berbahan halus</p>
+                    <div class="service-price">Rp 25.000<span>/pcs</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 3-4 hari</div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon" style="--accent: #a18cd1">
+                        <i class="fas fa-iron"></i>
+                    </div>
+                    <h3>Setrika Saja</h3>
+                    <p>Layanan setrika profesional untuk pakaian yang sudah dicuci</p>
+                    <div class="service-price">Rp 5.000<span>/kg</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 1 hari</div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon" style="--accent: #ffecd2">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Cuci Bed Cover</h3>
+                    <p>Spesialis cuci bed cover, selimut, dan sprei dengan hasil maksimal</p>
+                    <div class="service-price">Rp 35.000<span>/pcs</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 3-4 hari</div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon" style="--accent: #f6d365">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>Cuci Sepatu</h3>
+                    <p>Bersihkan & rawat sepatu kesayangan Anda agar kembali seperti baru</p>
+                    <div class="service-price">Rp 30.000<span>/pasang</span></div>
+                    <div class="service-time"><i class="fas fa-clock"></i> 2-3 hari</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Daftar Harga</span>
+                <h2>Harga Transparan &<br><span class="gradient-text">Tanpa Biaya Tersembunyi</span></h2>
+                <p>Pilih paket yang sesuai kebutuhan Anda</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Paket Hemat</h3>
+                        <p>Untuk kebutuhan harian</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">Rp</span>
+                        <span class="amount">7.000</span>
+                        <span class="period">/kg</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Cuci + Setrika</li>
+                        <li><i class="fas fa-check"></i> Deterjen Premium</li>
+                        <li><i class="fas fa-check"></i> Pewangi Tahan Lama</li>
+                        <li><i class="fas fa-check"></i> Estimasi 2-3 Hari</li>
+                        <li class="disabled"><i class="fas fa-xmark"></i> Antar Jemput Gratis</li>
+                        <li class="disabled"><i class="fas fa-xmark"></i> Packing Premium</li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline btn-block">Pilih Paket</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Best Value</div>
+                    <div class="pricing-header">
+                        <h3>Paket Premium</h3>
+                        <p>Layanan terlengkap</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">Rp</span>
+                        <span class="amount">12.000</span>
+                        <span class="period">/kg</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Cuci + Setrika</li>
+                        <li><i class="fas fa-check"></i> Deterjen Premium</li>
+                        <li><i class="fas fa-check"></i> Pewangi Import</li>
+                        <li><i class="fas fa-check"></i> Express 6 Jam</li>
+                        <li><i class="fas fa-check"></i> Antar Jemput Gratis</li>
+                        <li><i class="fas fa-check"></i> Packing Premium</li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary btn-block">Pilih Paket</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Paket Bisnis</h3>
+                        <p>Untuk hotel & korporat</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">Rp</span>
+                        <span class="amount">5.500</span>
+                        <span class="period">/kg</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Cuci + Setrika</li>
+                        <li><i class="fas fa-check"></i> Minimum 50 kg</li>
+                        <li><i class="fas fa-check"></i> Kontrak Bulanan</li>
+                        <li><i class="fas fa-check"></i> Jadwal Rutin</li>
+                        <li><i class="fas fa-check"></i> Antar Jemput Gratis</li>
+                        <li><i class="fas fa-check"></i> Invoice Bulanan</li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline btn-block">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location / Maps Section -->
+    <section class="section location" id="location">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Lokasi Kami</span>
+                <h2>Temukan CleanDrop<br><span class="gradient-text">Terdekat dari Anda</span></h2>
+                <p>Kami melayani area di sekitar lokasi outlet dengan radius 5 km</p>
+            </div>
+            <div class="map-wrapper">
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+                <div class="map-sidebar">
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="location-info">
+                            <h4>CleanDrop Outlet Pusat</h4>
+                            <p><i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123, Jakarta Selatan</p>
+                            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                            <p><i class="fas fa-clock"></i> 07:00 - 21:00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="location-info">
+                            <h4>CleanDrop Cabang Kemang</h4>
+                            <p><i class="fas fa-map-marker-alt"></i> Jl. Kemang Raya No. 45, Jakarta Selatan</p>
+                            <p><i class="fas fa-phone"></i> (021) 8765-4321</p>
+                            <p><i class="fas fa-clock"></i> 07:00 - 21:00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="location-info">
+                            <h4>CleanDrop Cabang Senopati</h4>
+                            <p><i class="fas fa-map-marker-alt"></i> Jl. Senopati No. 78, Jakarta Selatan</p>
+                            <p><i class="fas fa-phone"></i> (021) 5678-1234</p>
+                            <p><i class="fas fa-clock"></i> 08:00 - 22:00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="coverage-info">
+                        <i class="fas fa-circle-info"></i>
+                        <p>Area jangkauan antar-jemput ditampilkan pada peta (radius 5 km dari setiap outlet)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="section order" id="order">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Pesan Sekarang</span>
+                <h2>Pesan Antar Jemput<br><span class="gradient-text">Laundry Anda</span></h2>
+                <p>Isi formulir di bawah, kurir kami akan segera menjemput pakaian Anda</p>
+            </div>
+            <div class="order-wrapper">
+                <form class="order-form" id="orderForm">
+                    <!-- Step Indicator -->
+                    <div class="form-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <span>Data Diri</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <div class="step-circle">2</div>
+                            <span>Layanan</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <div class="step-circle">3</div>
+                            <span>Jadwal</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="4">
+                            <div class="step-circle">4</div>
+                            <span>Konfirmasi</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-panel active" id="step1">
+                        <h3><i class="fas fa-user"></i> Data Diri</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="customerName">Nama Lengkap</label>
+                                <input type="text" id="customerName" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Nomor HP / WhatsApp</label>
+                                <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="customerAddress">Alamat Lengkap</label>
+                                <textarea id="customerAddress" rows="3" placeholder="Masukkan alamat lengkap untuk penjemputan" required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Pilih Lokasi di Peta (Klik pada peta)</label>
+                                <div id="orderMap" class="order-map"></div>
+                                <input type="hidden" id="pickupLat">
+                                <input type="hidden" id="pickupLng">
+                                <p class="map-hint" id="mapHint"><i class="fas fa-info-circle"></i> Klik pada peta untuk menandai lokasi penjemputan Anda</p>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                Lanjut <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service Selection -->
+                    <div class="form-panel" id="step2">
+                        <h3><i class="fas fa-basket-shopping"></i> Pilih Layanan</h3>
+                        <div class="service-select-grid">
+                            <label class="service-option">
+                                <input type="radio" name="service" value="reguler" checked>
+                                <div class="service-option-content">
+                                    <i class="fas fa-shirt"></i>
+                                    <h4>Cuci Reguler</h4>
+                                    <p>Rp 7.000/kg • 2-3 hari</p>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="express">
+                                <div class="service-option-content">
+                                    <i class="fas fa-bolt"></i>
+                                    <h4>Cuci Express</h4>
+                                    <p>Rp 12.000/kg • 6 jam</p>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="dryclean">
+                                <div class="service-option-content">
+                                    <i class="fas fa-wand-magic-sparkles"></i>
+                                    <h4>Dry Cleaning</h4>
+                                    <p>Rp 25.000/pcs • 3-4 hari</p>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="setrika">
+                                <div class="service-option-content">
+                                    <i class="fas fa-iron"></i>
+                                    <h4>Setrika Saja</h4>
+                                    <p>Rp 5.000/kg • 1 hari</p>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="bedcover">
+                                <div class="service-option-content">
+                                    <i class="fas fa-bed"></i>
+                                    <h4>Cuci Bed Cover</h4>
+                                    <p>Rp 35.000/pcs • 3-4 hari</p>
+                                </div>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="sepatu">
+                                <div class="service-option-content">
+                                    <i class="fas fa-shoe-prints"></i>
+                                    <h4>Cuci Sepatu</h4>
+                                    <p>Rp 30.000/pasang • 2-3 hari</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimateWeight">Estimasi Berat (kg) / Jumlah (pcs)</label>
+                            <input type="number" id="estimateWeight" min="1" value="3" placeholder="Masukkan estimasi">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialNotes">Catatan Khusus</label>
+                            <textarea id="specialNotes" rows="2" placeholder="Contoh: Ada noda membandel di baju putih"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                                Lanjut <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Schedule -->
+                    <div class="form-panel" id="step3">
+                        <h3><i class="fas fa-calendar"></i> Jadwal Penjemputan</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pickupDate">Tanggal Jemput</label>
+                                <input type="date" id="pickupDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pickupTime">Waktu Jemput</label>
+                                <select id="pickupTime" required>
+                                    <option value="">Pilih waktu</option>
+                                    <option value="07:00-09:00">07:00 - 09:00</option>
+                                    <option value="09:00-11:00">09:00 - 11:00</option>
+                                    <option value="11:00-13:00">11:00 - 13:00</option>
+                                    <option value="13:00-15:00">13:00 - 15:00</option>
+                                    <option value="15:00-17:00">15:00 - 17:00</option>
+                                    <option value="17:00-19:00">17:00 - 19:00</option>
+                                    <option value="19:00-21:00">19:00 - 21:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Metode Pembayaran</label>
+                                <div class="payment-options">
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="cash" checked>
+                                        <div class="payment-option-content">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            <span>Tunai (COD)</span>
+                                        </div>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="qris">
+                                        <div class="payment-option-content">
+                                            <i class="fas fa-qrcode"></i>
+                                            <span>QRIS</span>
+                                        </div>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="va_bca">
+                                        <div class="payment-option-content">
+                                            <i class="fas fa-university"></i>
+                                            <span>BCA VA</span>
+                                        </div>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="va_mandiri">
+                                        <div class="payment-option-content">
+                                            <i class="fas fa-building-columns"></i>
+                                            <span>Mandiri VA</span>
+                                        </div>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="ewallet">
+                                        <div class="payment-option-content">
+                                            <i class="fas fa-wallet"></i>
+                                            <span>E-Wallet</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(4)">
+                                Lanjut <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div class="form-panel" id="step4">
+                        <h3><i class="fas fa-clipboard-check"></i> Konfirmasi Pesanan</h3>
+                        <div class="order-summary" id="orderSummary">
+                            <!-- Filled by JS -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="prevStep(3)">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Konfirmasi & Pesan
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticket Modal -->
+    <div class="modal-overlay" id="ticketModal">
+        <div class="modal-content ticket-modal">
+            <button class="modal-close" id="closeModal"><i class="fas fa-xmark"></i></button>
+            <div class="ticket" id="ticketContent">
+                <div class="ticket-header">
+                    <div class="ticket-logo">
+                        <i class="fas fa-water"></i>
+                        <h3>Clean<span>Drop</span></h3>
+                    </div>
+                    <div class="ticket-status">
+                        <span class="status-badge status-new">Pesanan Baru</span>
+                    </div>
+                </div>
+                <div class="ticket-number">
+                    <span>No. Tiket</span>
+                    <h2 id="ticketNumber">CD-000000</h2>
+                </div>
+                <div class="ticket-divider">
+                    <div class="ticket-notch left"></div>
+                    <div class="ticket-dashed"></div>
+                    <div class="ticket-notch right"></div>
+                </div>
+                <div class="ticket-details" id="ticketDetails">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="ticket-divider">
+                    <div class="ticket-notch left"></div>
+                    <div class="ticket-dashed"></div>
+                    <div class="ticket-notch right"></div>
+                </div>
+                <div class="ticket-qr">
+                    <div class="qr-placeholder" id="ticketQR">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <p>Scan untuk melacak pesanan</p>
+                </div>
+                <div class="ticket-footer">
+                    <p>Simpan tiket ini sebagai bukti pemesanan</p>
+                    <p class="ticket-date" id="ticketDate"></p>
+                </div>
+            </div>
+            <div class="ticket-actions">
+                <button class="btn btn-primary" onclick="printTicket()">
+                    <i class="fas fa-print"></i> Cetak Tiket
+                </button>
+                <button class="btn btn-outline" onclick="saveTicketNumber()">
+                    <i class="fas fa-copy"></i> Salin No. Tiket
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Simulation Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <button class="modal-close" id="closePaymentModal"><i class="fas fa-xmark"></i></button>
+            <div class="payment-box">
+                <div class="payment-box-header">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Invoice & Pembayaran</h3>
+                </div>
+                <div class="payment-order-info" id="paymentOrderInfo">
+                    <!-- Dynamic Order Total and Ticket Number -->
+                </div>
+                <div class="payment-instructions" id="paymentInstructions">
+                    <!-- Dynamic payment instructions based on method selected -->
+                </div>
+                <div class="payment-status-container">
+                    <div class="loading-spinner" id="paymentSpinner"></div>
+                    <span id="paymentStatusText">Menunggu pembayaran...</span>
+                </div>
+                <div class="payment-actions-container" id="paymentActions">
+                    <!-- Dynamic actions (simulate pay success) -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tracking Section -->
+    <section class="section tracking" id="tracking">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Lacak Pesanan</span>
+                <h2>Cek Status<br><span class="gradient-text">Pesanan Anda</span></h2>
+                <p>Masukkan nomor tiket untuk melihat status pesanan Anda secara real-time</p>
+            </div>
+            <div class="tracking-wrapper">
+                <div class="tracking-search">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="trackingInput" placeholder="Masukkan nomor tiket (contoh: CD-260713000)">
+                        <button class="btn btn-primary" id="trackBtn" onclick="trackOrder()">Lacak</button>
+                    </div>
+                </div>
+                <div class="tracking-result" id="trackingResult" style="display:none;">
+                    <div class="tracking-header" id="trackingHeader">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="tracking-timeline" id="trackingTimeline">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-water"></i>
+                        <span>Clean<span class="logo-accent">Drop</span></span>
+                    </a>
+                    <p>Layanan laundry profesional dengan teknologi modern. Bersih, wangi, dan tepat waktu!</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Layanan</h4>
+                    <a href="#services">Cuci Reguler</a>
+                    <a href="#services">Cuci Express</a>
+                    <a href="#services">Dry Cleaning</a>
+                    <a href="#services">Setrika</a>
+                    <a href="#services">Cuci Sepatu</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="#home">Beranda</a>
+                    <a href="#pricing">Harga</a>
+                    <a href="#location">Lokasi</a>
+                    <a href="#order">Pesan</a>
+                    <a href="#tracking">Lacak</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Kontak</h4>
+                    <a href="tel:02112345678"><i class="fas fa-phone"></i> (021) 1234-5678</a>
+                    <a href="mailto:info@cleandrop.id"><i class="fas fa-envelope"></i> info@cleandrop.id</a>
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Jakarta Selatan</a>
+                    <a href="#"><i class="fas fa-clock"></i> 07:00 - 21:00 WIB</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanDrop Laundry. All rights reserved. | Demo Application</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6281234567890" class="whatsapp-float" target="_blank" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="wa-tooltip">Chat Kami</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
